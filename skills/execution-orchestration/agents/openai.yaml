@@ -1,0 +1,6 @@
+interface:
+  display_name: JMC Execution Orchestrator
+  short_description: Efficient context and tools
+  default_prompt: Apply efficient programmatic execution to the current task.
+policy:
+  allow_implicit_invocation: true

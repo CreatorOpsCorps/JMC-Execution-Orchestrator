@@ -1,0 +1,4 @@
+// Explicit trusted bindings; no automatic connector access or eval.
+export function boundAdapter(bindings){const map=new Map(Object.entries(bindings));return {async invoke(node,ctx){const entry=map.get(node.tool);if(!entry||entry.kind!==node.kind||typeof entry.call!=='function'||typeof entry.validate!=='function')throw Error('tool unavailable or kind mismatch');const args=entry.validate(node.args,ctx);return await entry.call(args,ctx);}};}
+// MCP clients must be supplied by the caller. Only read-only allowlisted actions are bound here.
+export function mcpReadAdapter(client,contracts){if(typeof client?.callTool!=='function')throw Error('MCP client required');return boundAdapter(Object.fromEntries(Object.entries(contracts).map(([name,validate])=>[name,{kind:'read',validate,call:async args=>{const r=await client.callTool({name,arguments:args});if(r?.isError)throw Error('MCP tool failed');return r;}}])));}

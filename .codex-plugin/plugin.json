@@ -1,0 +1,23 @@
+{
+  "interface": {
+    "displayName": "JMC Execution Orchestrator",
+    "shortDescription": "Efficient context and tools",
+    "longDescription": "A lightweight orchestration skill plus optional executable core and adapters for context budgets, evidence, scheduling, checkpoints and verification. Runtime features require a compatible executor.",
+    "developerName": "Josef Jensen",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "Apply efficient programmatic execution to this task wherever supported."
+  },
+  "name": "jmc-execution-orchestrator",
+  "version": "2.1.0",
+  "description": "Context-budgeted execution, recoverable evidence and safe tool orchestration for compatible AI hosts.",
+  "author": {
+    "name": "Josef Jensen"
+  },
+  "keywords": [],
+  "skills": "./skills",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/CreatorOpsCorps/JMC-Execution-Orchestrator"
+}
