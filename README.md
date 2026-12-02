@@ -12,12 +12,13 @@ A lightweight, dependency-free JavaScript framework and agent skill for context-
 
 ## Quick start
 
-Requires Node.js 22 or newer. No dependencies to install.
+Requires Node.js 22 or newer; Python 3.9+ for optional graph utilities and their tests. No third-party dependencies to install.
 
 ```sh
 git clone https://github.com/CreatorOpsCorps/JMC-Execution-Orchestrator.git
 cd JMC-Execution-Orchestrator
 npm test
+npm run test:python
 npm run benchmark
 ```
 
@@ -25,9 +26,20 @@ For compatible agent skill hosts, load `skills/execution-orchestration/SKILL.md`
 
 For library use, import the ES modules directly. See the [context engine contract](skills/execution-orchestration/references/context-engine.md), [host adapters](skills/execution-orchestration/references/host-adapters.md), and [execution patterns](skills/execution-orchestration/references/execution-patterns.md).
 
+## Dynamic discovery and graph navigation
+
+See [dynamic discovery](skills/execution-orchestration/pia-core/DYNAMIC-DISCOVERY.md) and [routing](skills/execution-orchestration/pia-core/ROUTING.md). The public distribution omits private account catalogs and historical generated indexes. Build a verified local graph from this checkout:
+
+```sh
+python3 skills/execution-orchestration/pia-core/refresh.py . --policy skills/execution-orchestration/pia-core/policy.json --out ../jmc-graph.json
+python3 skills/execution-orchestration/pia-core/knowledge.py query ../jmc-graph.json --query 'checkpoint reporting' --root .
+```
+
+See [checkpoint reporting](skills/execution-orchestration/references/checkpoint-reporting.md). Live discovery and local refresh require actual host capabilities; installation does not automatically execute code.
+
 ## Status and limitations
 
-Version 2.1.0 is an early engineering release. The original local test suite passed 17 tests. A controlled v2.0 synthetic benchmark reported 99.22% fewer serialized bytes and about 4x faster simulated independent reads; those figures are not live model token, billing, or network measurements. Reproduce using the benchmark script. Actual results vary with evidence requirements and host capabilities.
+Version 2.4.0 includes dynamic skill discovery and checkpoint reporting. The original local test suite passed 17 tests. A controlled v2.0 synthetic benchmark reported 99.22% fewer serialized bytes and about 4x faster simulated independent reads; those figures are not live model token, billing, or network measurements. Reproduce using the benchmark script. Actual results vary with evidence requirements and host capabilities.
 
 No arbitrary tool access, global interception, background execution, or automatic host context eviction is provided. The host controls permissions and skill activation. Do not use this library as a security sandbox. Use trusted bindings, explicit authorization, scoped storage and host-enforced isolation. Cross-platform qualification, real-world benchmarks, adaptive rate limiting and critical-path optimization remain future work.
 

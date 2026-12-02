@@ -1,6 +1,6 @@
 {
   "name": "jmc-execution-orchestrator",
-  "version": "2.1.0",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "description": "Context-budgeted execution and recoverable evidence",
@@ -9,8 +9,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test skills/execution-orchestration/tests/core.test.mjs",
-    "benchmark": "node skills/execution-orchestration/tests/benchmark.mjs"
+    "test": "node --test skills/execution-orchestration/tests/*.test.mjs skills/execution-orchestration/pia-core/test_discovery.mjs",
+    "benchmark": "node skills/execution-orchestration/tests/benchmark.mjs",
+    "test:python": "python3 -m unittest discover -s skills/execution-orchestration/pia-core -p 'test_*.py'"
   },
   "repository": {
     "type": "git",
