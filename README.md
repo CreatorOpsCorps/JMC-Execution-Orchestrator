@@ -25,9 +25,13 @@ For compatible agent skill hosts, load `skills/execution-orchestration/SKILL.md`
 
 For library use, import the ES modules directly. See the [context engine contract](skills/execution-orchestration/references/context-engine.md), [host adapters](skills/execution-orchestration/references/host-adapters.md), and [execution patterns](skills/execution-orchestration/references/execution-patterns.md).
 
+## Automatic checkpoints
+
+The orchestration skill detects material milestone, blocker, scope-change, work-interval and completion events during active execution. It produces concise graphical status and qualification reports where supported, suppresses duplicates, and resumes work without routine approval. See the [checkpoint reporting contract](skills/execution-orchestration/references/checkpoint-reporting.md) and [dynamic discovery protocol](skills/execution-orchestration/pia-core/DYNAMIC-DISCOVERY.md). Reports are not background monitoring; unavailable evidence remains unscored.
+
 ## Status and limitations
 
-Version 2.1.0 is an early engineering release. The original local test suite passed 17 tests. A controlled v2.0 synthetic benchmark reported 99.22% fewer serialized bytes and about 4x faster simulated independent reads; those figures are not live model token, billing, or network measurements. Reproduce using the benchmark script. Actual results vary with evidence requirements and host capabilities.
+Version 2.4.0 adds live specialist discovery and evidence-based automatic milestone reports. The original local test suite passed 17 tests. A controlled v2.0 synthetic benchmark reported 99.22% fewer serialized bytes and about 4x faster simulated independent reads; those figures are not live model token, billing, or network measurements. Reproduce using the benchmark script. Actual results vary with evidence requirements and host capabilities.
 
 No arbitrary tool access, global interception, background execution, or automatic host context eviction is provided. The host controls permissions and skill activation. Do not use this library as a security sandbox. Use trusted bindings, explicit authorization, scoped storage and host-enforced isolation. Cross-platform qualification, real-world benchmarks, adaptive rate limiting and critical-path optimization remain future work.
 

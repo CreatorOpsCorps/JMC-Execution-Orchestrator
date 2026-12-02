@@ -1,0 +1,8 @@
+{
+  "pinned": [
+    "skills/execution-orchestration/SKILL.md"
+  ],
+  "requires": [],
+  "scope": "plugin-source-navigation",
+  "conditional_gates": "Read applicable original source; dynamic prerequisites are not exhaustive in static graph."
+}
