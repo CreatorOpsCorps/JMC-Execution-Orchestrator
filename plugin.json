@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jmc-execution-orchestrator",
-  "version": "2.1.0",
+  "version": "2.4.0",
   "description": "Context-budgeted execution, recoverable evidence and safe tool orchestration for compatible AI hosts.",
   "author": {
     "name": "Josef Jensen"

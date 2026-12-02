@@ -11,7 +11,7 @@
     "defaultPrompt": "Apply efficient programmatic execution to this task wherever supported."
   },
   "name": "jmc-execution-orchestrator",
-  "version": "2.1.0",
+  "version": "2.4.0",
   "description": "Context-budgeted execution, recoverable evidence and safe tool orchestration for compatible AI hosts.",
   "author": {
     "name": "Josef Jensen"

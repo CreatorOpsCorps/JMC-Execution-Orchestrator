@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {reconcileSkills,selectSkills,discoverSkills} from './discovery.mjs';
+const row=(p,s,d)=>({uri:`skills://plugins/${p}/${s}`,description:d});
+const old=[row('jmc-android-engineering','governance-and-planning','Requirements and specifications'),row('jmc-other','retired','User story')];
+const updated=[row('jmc-android-engineering','governance-and-planning','User story discovery problem diagnosis task decomposition requirements'),row('jmc-new','new-skill','User story development'),row('other','new-skill','User story development')];
+test('refresh sees additions, edits and deletions',()=>{const s=reconcileSkills(updated,reconcileSkills(old));assert.equal(s.delta.added.length,2);assert.equal(s.delta.changed.length,1);assert.equal(s.delta.removed.length,1);assert.equal(s.skills.length,3)});
+test('updated metadata is searchable, removed skill excluded',()=>{const s=selectSkills(reconcileSkills(updated,reconcileSkills(old)),'user story problem diagnosis task decomposition');assert.equal(s.candidates[0].skill,'governance-and-planning');assert.equal(s.candidates.some(x=>x.skill==='retired'),false)});
+test('new plugin discovered without allowlist',()=>{assert.ok(selectSkills(reconcileSkills(updated),'user story').candidates.some(x=>x.plugin==='jmc-new'))});
+test('plugin namespace scope exact, same names not merged',()=>{const s=reconcileSkills(updated);assert.equal(s.skills.filter(x=>x.skill==='new-skill').length,2);assert.equal(selectSkills(s,'story',{plugin:'other'}).candidates[0].plugin,'other')});
+test('fresh empty list removes all; no stale fallback',()=>{const s=reconcileSkills([],reconcileSkills(old));assert.equal(s.delta.removed.length,2);assert.equal(selectSkills(s,'story').candidates.length,0)});
+test('malformed or conflicting inventory cannot become current',()=>{assert.throws(()=>reconcileSkills(null));assert.throws(()=>reconcileSkills([row('jmc-x','a','one'),row('jmc-x','a','two')]));assert.throws(()=>reconcileSkills([{uri:'skills://plugins/jmc-x/../bad',description:'bad'}]))});
+test('missing or failing adapter yields unavailable not cached availability',async()=>{assert.equal((await discoverSkills({},'story',{},reconcileSkills(old))).status,'unavailable');assert.equal((await discoverSkills({listSkills:async()=>{throw Error('offline')}},'story',{},reconcileSkills(old))).status,'unavailable')});
+test('adapter refreshes on each call and can query a new skill',async()=>{let v=old,n=0;const a={listSkills:async()=>{n++;return v}};let x=await discoverSkills(a,'requirements');v=updated;let y=await discoverSkills(a,'user story task decomposition',{},x.snapshot);assert.equal(n,2);assert.equal(y.packet.candidates[0].skill,'governance-and-planning')});
+test('shortlist bounded; unrelated inventory not returned in packet',()=>{const s=selectSkills(reconcileSkills(updated),'story',{limit:1});assert.equal(s.candidates.length,1);assert.equal(s.coverage.matched,2);assert.equal(s.skills,undefined)});
+test('no lexical match explicit',()=>assert.equal(selectSkills(reconcileSkills(updated),'unicorn').status,'no-lexical-match'));
