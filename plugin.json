@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jmc-execution-orchestrator",
-  "version": "2.4.0",
+  "version": "3.0.0",
   "description": "Context-budgeted execution, recoverable evidence and safe tool orchestration for compatible AI hosts.",
   "author": {
     "name": "Josef Jensen"
@@ -17,7 +17,7 @@
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Apply efficient programmatic execution to this task wherever supported."
+        "defaultPrompt": "Execute authorized work to verified completion; recover from failures before reporting blockers."
       }
     }
   },

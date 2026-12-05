@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0
+- Default execution-first continuation, evidence-based blocker records, recovery/decomposition and independent branch progress.
+- Mission controller with postcondition acceptance, scoped checkpoints, uncertain-write reconciliation, bounded recovery and explicit incomplete states; regression tests.
+- Retain native graphics routing from the installed skill and existing checkpoint/PIA behavior.
+
 ## 2.4.0
 - Evidence-based milestone checkpoint and qualification reporting, with executable helpers and tests.
 - Dynamic discovery of live skill metadata, incremental local graph refresh, bounded retrieval and source integrity checks.

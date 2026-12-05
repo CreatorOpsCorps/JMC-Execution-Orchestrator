@@ -39,7 +39,7 @@ See [checkpoint reporting](skills/execution-orchestration/references/checkpoint-
 
 ## Status and limitations
 
-Version 2.4.0 includes dynamic skill discovery and checkpoint reporting. The original local test suite passed 17 tests. A controlled v2.0 synthetic benchmark reported 99.22% fewer serialized bytes and about 4x faster simulated independent reads; those figures are not live model token, billing, or network measurements. Reproduce using the benchmark script. Actual results vary with evidence requirements and host capabilities.
+Version 3.0.0 adds the [execution-first continuation contract](skills/execution-orchestration/references/execution-first.md) and the opt-in executable runMission controller (trusted host bindings required). Version 2.4.0 includes dynamic skill discovery and checkpoint reporting. The original local test suite passed 17 tests. A controlled v2.0 synthetic benchmark reported 99.22% fewer serialized bytes and about 4x faster simulated independent reads; those figures are not live model token, billing, or network measurements. Reproduce using the benchmark script. Actual results vary with evidence requirements and host capabilities.
 
 No arbitrary tool access, global interception, background execution, or automatic host context eviction is provided. The host controls permissions and skill activation. Do not use this library as a security sandbox. Use trusted bindings, explicit authorization, scoped storage and host-enforced isolation. Cross-platform qualification, real-world benchmarks, adaptive rate limiting and critical-path optimization remain future work.
 

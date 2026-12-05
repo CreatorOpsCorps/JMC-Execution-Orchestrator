@@ -1,6 +1,6 @@
 {
   "name": "jmc-execution-orchestrator",
-  "version": "2.4.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "Context-budgeted execution and recoverable evidence",
