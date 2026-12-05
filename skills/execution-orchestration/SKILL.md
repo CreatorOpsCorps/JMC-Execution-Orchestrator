@@ -4,7 +4,14 @@ description: "Efficient execution and dynamic skill discovery: find current plug
 ---
 # JMC Execution Orchestrator 3.0
 
-**Implementation missions:** [execution-first continuation contract](references/execution-first.md) is mandatory by default. Read it once, then act. Use the compatible mission controller when available; otherwise apply its contract natively. Reporting, planning and review never substitute for execution.
+## Mandatory execution-first loop
+For authorized implementation, repair, production or validation, apply [execution-first.md](references/execution-first.md) by default. Do not ask for a separate start command or routine checkpoint approval. Advice-only requests remain advice-only.
+- Pin mandatory requirements and acceptance evidence; select the next unfinished, authorized, executable action. Act before routine narration. Break an overly broad or failed operation into independent probes, repairs and tests. Preserve the required scope.
+- A failed call is an observation, not a blocker. Record the actual redacted error and source revision; isolate the failing dependency; try the smallest safe correction and a materially different permitted route where one exists. Check available alternatives rather than presume absence. Never replay an uncertain write without reconciliation.
+- A hard blocker needs actual evidence, isolated scope, attempted recovery and distinct alternatives (or evidenced prohibitions), remaining independent work, exact missing input or authority, and a resume condition. Do not accept a model assertion or an exhausted retry budget as proof. Continue every independent requirement. If a real approval gate remains, request only the minimum missing approval.
+- A checkpoint is not a termination or review task. Report changed evidence compactly and continue. No progress credit for unchanged review, plans, intentions, or claims of implementation. Test actual postconditions rather than trust a success response. Resume from scoped durable evidence when available.
+- Stop only at verified completion, a confirmed hard gate after independent work, explicit cancellation, or an actual host/resource limit. If forced to stop or recovery remains unproven, say incomplete, preserve the exact next action and do not claim background execution. Never create a new permission, perform a prohibited operation, or evade a platform gate.
+Use `core/mission.mjs` with trusted verification, recovery and authority bindings in a compatible runtime; otherwise enforce the contract as native skill instructions without pretending an executable hook is running.
 
 Optimize work, not evidence or authority. No ritual plans, activation notices, repeated audits, or extra calls merely to prove compliance.
 
@@ -25,39 +32,4 @@ Three layers: this skill governs native execution now; optional dependency-free 
 
 ## PIA — dynamic plugin-knowledge routing
 For known simple operations, bypass graph lookup. For unfamiliar, cross-specialist or explicitly requested skill discovery, enumerate the host's current available skills dynamically and rank current names/descriptions; use `pia-core/DYNAMIC-DISCOVERY.md` for the live protocol and native tool pattern. Do not use the bundled ecosystem map as an allowlist. Refresh immediately after a known plugin update, new invocation or missed route; select exact current skill URIs and read only their canonical source and mandatory references. A changed or removed skill must not be hidden by a stale static index. A failed discovery is not proof of absence. If the host inventory may lag, inspect the selected plugin's current published source release through permitted read tools; do not conflate source access and host activation. For mounted mutable plugin sources, `pia-core/refresh.py` incrementally regenerates the graph from actual bytes and current policy; use the refreshed graph with `pia-core/knowledge.py`. Follow `pia-core/ROUTING.md` for bounded dependency-aware source retrieval. Mandatory domain instructions and validation cannot be removed by relevance ranking. Cache only within verified scope; no new permissions, external servers or background polling. If runtime or discovery is unavailable, use the known available route and disclose material limits.
-The bundled 2.3 graph and projections, if present, are historical navigation hints; do not use them as current source verification for 2.4. Refresh before using local graph verification; the live protocol takes precedence.
-
-
----
-Available file URIs for this installed plugin skill. Use these exact URIs when reading files:
-
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/skill.md
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/adapters/host.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/adapters/memory.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/adapters/node-store.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/core/checkpoint.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/core/context.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/core/execution.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/core/index.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/core/metrics.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/DYNAMIC-DISCOVERY.md
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/ROUTING.md
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/capability-index.json
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/communities.json
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/discovery.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/ecosystem-index.json
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/knowledge-graph.json
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/knowledge.py
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/policy.json
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/refresh.py
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/source-hashes.json
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/test_discovery.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/test_knowledge.py
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/pia-core/test_refresh.py
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/references/checkpoint-reporting.md
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/references/context-engine.md
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/references/execution-patterns.md
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/references/host-adapters.md
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/tests/benchmark.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/tests/checkpoint.test.mjs
-skills://plugins/jmc-execution-orchestrator/execution-orchestration/tests/core.test.mjs
+The bundled 2.3 graph and projections, if present, are historical navigation hints; do not use them as current source verification for 3.0. Refresh before using local graph verification; the live protocol takes precedence.
