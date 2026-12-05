@@ -10,13 +10,13 @@ const errorInfo=(e,project)=>{try{const p=project(e);return {message:String(p?.m
 const safeError=e=>({code:e?.code??e?.name??'ERROR',message:String(e?.message??e).replace(/(?:Bearer\s+|(?:password|token|secret|api[_ -]?key)\s*[:=]\s*)[^\s,;]+/gi,'[REDACTED]').slice(0,2000)});
 
 /** Trusted host bindings only. This is not a security sandbox or an automatic host hook. */
-export async function runMission({requirements,scope,sourceVersion,adapter,verify,recover,authorize=()=>false,reconcile,projectError=safeError,onCheckpoint,checkpoint,maxActions=100,maxRecovery=4,signal}){
+export async function runMission({requirements,scope,sourceVersion,adapter,verify,recover,authorize=()=>false,reconcile,validateGate=()=>false,resumeGate,projectError=safeError,onCheckpoint,checkpoint,maxActions=100,maxRecovery=4,signal}){
  if(!nonempty(scope)||!nonempty(sourceVersion)||!requirements?.length||typeof adapter?.invoke!=='function'||typeof verify!=='function'||typeof onCheckpoint!=='function'||!Number.isInteger(maxActions)||maxActions<1||!Number.isInteger(maxRecovery)||maxRecovery<0)throw Error('invalid mission options');
  const nodes=requirements.map(r=>({id:r.id,deps:r.deps,kind:r.initial?.kind,tool:r.initial?.tool,args:r.initial?.args}));
  validatePlan(nodes);
  for(const r of requirements)if(!nonempty(r.acceptance)||!actionOK(r.initial))throw Error('invalid requirement');
  const fingerprint=canonical(requirements), states=new Map(requirements.map(r=>[r.id,{status:'pending',queue:[clone(r.initial)],attempted:[],recoveries:0,evidence:[],gate:null,pending:null}]));
- let journal=[],calls=0;
+ let journal=[],calls=0;const reconciliationSeen=new Set();
  if(checkpoint){
   if(checkpoint.schema!==1||checkpoint.scope!==scope||checkpoint.sourceVersion!==sourceVersion||checkpoint.fingerprint!==fingerprint||!Array.isArray(checkpoint.journal)||!Number.isInteger(checkpoint.calls)||checkpoint.calls<0||Object.keys(checkpoint.states??{}).length!==states.size)throw Error('mission checkpoint mismatch');
   for(const [id,s] of Object.entries(checkpoint.states)){
@@ -38,20 +38,22 @@ export async function runMission({requirements,scope,sourceVersion,adapter,verif
  };
  const ctxFor=(r,s)=>({scope,sourceVersion,requirement:clone(r),state:clone(s),journal:clone(journal.filter(e=>e.requirement===r.id)),dependencies:Object.fromEntries(r.deps.map(d=>[d,clone(states.get(d).evidence)]))});
  let exit=null;
+ if(checkpoint){for(const r of requirements){const s=states.get(r.id);if(s.status==='unresolved'&&s.recoveries<maxRecovery&&typeof recover==='function'){s.status='pending';emit(r,'recovery_resumed');}if(s.status==='hard_gate'&&typeof resumeGate==='function'){const resumed=await resumeGate(r,ctxFor(r,s));if(resumed?.allowed===true&&evidenceOK(resumed.evidence)){s.status='pending';s.gate=null;emit(r,'gate_resumed',{evidence:resumed.evidence});}}}}
  await save();
  while(!exit){
   if(signal?.aborted){exit='cancelled';break;}
-  const ready=requirements.filter(r=>['pending','uncertain'].includes(states.get(r.id).status)&&r.deps.every(d=>states.get(d).status==='verified'));
+  const ready=requirements.filter(r=>(states.get(r.id).status==='pending'||(states.get(r.id).status==='uncertain'&&!reconciliationSeen.has(r.id)))&&r.deps.every(d=>states.get(d).status==='verified'));
   if(!ready.length)break;
   for(const r of ready){
    const s=states.get(r.id);
    if(signal?.aborted){exit='cancelled';break;}
    if(s.status==='uncertain'){
+    reconciliationSeen.add(r.id);
     if(typeof reconcile!=='function'){emit(r,'reconciliation_required');continue;}
     try{
      const rr=await reconcile(r,ctxFor(r,s));
      if(!['applied','not_applied'].includes(rr?.outcome)||!evidenceOK(rr.evidence)){emit(r,'reconciliation_unresolved');continue;}
-     emit(r,'reconciled',{outcome:rr.outcome,evidence:rr.evidence});s.pending=null;s.status='pending';
+     emit(r,'reconciled',{outcome:rr.outcome,evidence:rr.evidence});const previous=s.pending;s.pending=null;s.status='pending';if(rr.outcome==='not_applied'&&previous)s.attempted=s.attempted.filter(k=>k!==actionKey(previous));
      if(rr.outcome==='applied'&&await check(r,s,{...ctxFor(r,s),reconciliation:rr})){await save();continue;}
      // A proven non-applied write may be proposed again by recovery, not automatically replayed.
     }catch(e){emit(r,'reconciliation_error',{diagnostic:errorInfo(e,projectError)});continue;}
@@ -62,9 +64,9 @@ export async function runMission({requirements,scope,sourceVersion,adapter,verif
     try{proposal=await recover(r,ctxFor(r,s));}catch(e){emit(r,'recovery_error',{diagnostic:errorInfo(e,projectError)});await save();continue;}
     if(proposal?.gate){
      const g=proposal.gate, observed=journal.filter(e=>e.requirement===r.id&&['action_error','acceptance_not_met','authorization_denied','reconciled','verification_error'].includes(e.type));
-     const ids=Array.isArray(g.eventIds)?g.eventIds:[];
+     const ids=Array.isArray(g.eventIds)?g.eventIds:[];let gateApproved=false;try{gateApproved=await validateGate(g,ctxFor(r,s))===true;}catch(e){emit(r,'gate_validation_error',{diagnostic:errorInfo(e,projectError)});}
      // Claims alone are not proof. External gates require a cited observed event plus an explicit missing input and recovery record.
-     if(nonempty(g.condition)&&nonempty(g.missing)&&nonempty(g.resume)&&nonempty(g.isolation)&&Array.isArray(g.alternatives)&&g.alternatives.length&&g.alternatives.every(a=>nonempty(a.route)&&nonempty(a.reason)&&Array.isArray(a.eventIds)&&a.eventIds.every(id=>observed.some(e=>e.id===id))&&(a.eventIds.length>0||a.prohibited===true))&&ids.length&&ids.every(id=>observed.some(e=>e.id===id))){
+     if(nonempty(g.condition)&&nonempty(g.missing)&&nonempty(g.resume)&&nonempty(g.isolation)&&Array.isArray(g.alternatives)&&g.alternatives.length&&g.alternatives.every(a=>nonempty(a.route)&&nonempty(a.reason)&&Array.isArray(a.eventIds)&&a.eventIds.every(id=>observed.some(e=>e.id===id))&&(a.eventIds.length>0||a.prohibited===true))&&ids.length&&ids.every(id=>observed.some(e=>e.id===id))&&gateApproved){
       s.status='hard_gate';s.gate=clone(g);emit(r,'gate_recorded',{gate:g});
      }else emit(r,'gate_rejected',{reason:'Missing observed evidence, isolation, recovery alternatives or precise missing input'});
      await save();continue;
@@ -81,18 +83,19 @@ export async function runMission({requirements,scope,sourceVersion,adapter,verif
    if(s.attempted.includes(key)){emit(r,'duplicate_rejected',{tool:a.tool});await save();continue;}
    if(a.kind==='write'){
     let allowed=false;try{allowed=(await authorize(a,ctxFor(r,s)))===true;}catch(e){emit(r,'authorization_error',{diagnostic:errorInfo(e,projectError)});}
-    if(!allowed){emit(r,'authorization_denied',{tool:a.tool});s.attempted.push(key);s.queue=[];await save();continue;}
-    s.pending=clone(a);
+    if(!allowed){emit(r,'authorization_denied',{tool:a.tool});s.queue=[];await save();continue;}
+    s.pending=clone(a);reconciliationSeen.delete(r.id);
    }
    s.attempted.push(key);calls++;emit(r,'action_intent',{tool:a.tool,kind:a.kind});await save();
    let value;
    try{value=await adapter.invoke(a,ctxFor(r,s));canonical(value);}
    catch(e){emit(r,'action_error',{tool:a.tool,diagnostic:errorInfo(e,projectError)});s.queue=[];if(a.kind==='write')s.status='uncertain';await save();continue;}
-   s.pending=null;emit(r,'action_returned',{tool:a.tool});await save();
-   await check(r,s,{...ctxFor(r,s),action:clone(a),value});await save();
+   emit(r,'action_returned',{tool:a.tool});await save();
+   const verified=await check(r,s,{...ctxFor(r,s),action:clone(a),value});
+   if(a.kind==='write'&&!verified){s.status='uncertain';s.queue=[];}else s.pending=null;
+   await save();
   }
-  // Do not spin on unresolved uncertain writes. Other branches can proceed in this pass.
-  if(!exit&&!requirements.some(r=>states.get(r.id).status==='pending'&&r.deps.every(d=>states.get(d).status==='verified')))break;
+  // The ready filter prevents repeated reconciliation without new write intent in this invocation.
  }
  const allVerified=requirements.every(r=>states.get(r.id).status==='verified');
  const remaining=requirements.filter(r=>states.get(r.id).status!=='verified');
