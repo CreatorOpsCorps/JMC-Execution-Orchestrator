@@ -2,22 +2,21 @@
   "interface": {
     "displayName": "JMC Execution Orchestrator",
     "shortDescription": "Efficient context and tools",
-    "longDescription": "A lightweight orchestration skill plus optional executable core and adapters for context budgets, evidence, scheduling, checkpoints and verification. Runtime features require a compatible executor.",
+    "longDescription": "Binding execution contract for authorized work in native hosts; executable mission and completion guards are required when compatible trusted runtime bindings exist. No automatic host interception.",
     "developerName": "Josef Jensen",
     "category": "Productivity",
     "capabilities": [
       "Interactive"
     ],
-    "defaultPrompt": "Apply efficient programmatic execution to this task wherever supported."
+    "defaultPrompt": "Execute authorized commands under the mandatory execution contract. Perform the next productive action, verify postconditions, recover failures, and continue until verified completion or an evidenced limit. Never substitute a report for execution."
   },
   "name": "jmc-execution-orchestrator",
-  "version": "2.4.0",
-  "description": "Context-budgeted execution, recoverable evidence and safe tool orchestration for compatible AI hosts.",
+  "version": "3.2.0",
+  "description": "Mandatory execution-first orchestration, verified commands, recoverable evidence and safe tool use.",
   "author": {
-    "name": "Josef Jensen"
+    "name": "Josef Jensen",
+    "email": "josefjensen16@gmail.com"
   },
   "keywords": [],
-  "skills": "./skills",
-  "license": "Apache-2.0",
-  "repository": "https://github.com/CreatorOpsCorps/JMC-Execution-Orchestrator"
+  "skills": "./skills"
 }

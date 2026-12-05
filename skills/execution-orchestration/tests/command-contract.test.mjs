@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assertCommandCompletion as check} from '../core/command-contract.mjs';
+const verifyEvidence=(id,d)=>d.evidence.includes('trusted:'+id);
+const run=dispositions=>check({requiredCommands:['build','test'],dispositions,verifyEvidence});
+test('status report and missing command cannot complete',()=>assert.deepEqual(run([{id:'build',status:'planned',evidence:['trusted:build']}]),{ok:false,remaining:['build','test']}));
+test('claimed execution without trusted evidence cannot complete',()=>assert.equal(run([{id:'build',status:'executed_verified',evidence:['invented']},{id:'test',status:'executed_verified',evidence:['trusted:test']}]).ok,false));
+test('hard gate is not successful completion',()=>assert.equal(run([{id:'build',status:'hard_gate',evidence:['trusted:build']},{id:'test',status:'not_applicable',evidence:['trusted:test']}]).ok,false));
+test('verified commands complete',()=>assert.equal(run(['build','test'].map(id=>({id,status:'executed_verified',evidence:['trusted:'+id]}))).ok,true));
+test('duplicate disposition rejected',()=>assert.throws(()=>run([{id:'build'},{id:'build'}])));
+test('empty ledger rejected',()=>assert.throws(()=>check({requiredCommands:[],dispositions:[],verifyEvidence})));

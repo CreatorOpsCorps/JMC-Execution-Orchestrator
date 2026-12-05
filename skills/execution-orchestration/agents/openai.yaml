@@ -1,6 +1,6 @@
 interface:
   display_name: JMC Execution Orchestrator
   short_description: Efficient context and tools
-  default_prompt: Apply efficient programmatic execution to the current task.
+  default_prompt: "Execute authorized commands under the mandatory execution contract. Perform the next productive action, verify postconditions, recover failures, and continue until verified completion or an evidenced limit. Never substitute a report for execution."
 policy:
   allow_implicit_invocation: true
