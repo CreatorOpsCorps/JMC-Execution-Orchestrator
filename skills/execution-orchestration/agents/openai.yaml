@@ -1,6 +1,6 @@
 interface:
   display_name: JMC Execution Orchestrator
-  short_description: Efficient context and tools
-  default_prompt: "Execute authorized commands under the mandatory execution contract. Perform the next productive action, verify postconditions, recover failures, and continue until verified completion or an evidenced limit. Never substitute a report for execution."
+  short_description: Evidence-led execution and adaptive learning
+  default_prompt: "Apply execution-orchestration and its mandatory adaptive-learning phase for every substantive mission, including specialist handoffs. Recall, act, verify, retain at checkpoints and completion; distinguish verified persistence from gaps. Continue authorized independent work until verified completion or evidenced limit."
 policy:
   allow_implicit_invocation: true

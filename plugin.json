@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jmc-execution-orchestrator",
-  "version": "3.2.0",
+  "version": "3.7.0",
   "description": "Mandatory execution-first orchestration, verified commands, recoverable evidence and safe tool use.",
   "author": {
     "name": "Josef Jensen",
@@ -11,14 +11,14 @@
     "com.openai": {
       "interface": {
         "displayName": "JMC Execution Orchestrator",
-        "shortDescription": "Efficient context and tools",
-        "longDescription": "Binding execution contract for authorized work in native hosts; executable mission and completion guards are required when compatible trusted runtime bindings exist. No automatic host interception.",
+        "shortDescription": "Efficient context, tools and adaptive learning",
+        "longDescription": "Binding execution-first mission recovery, live skill/tool routing, bounded external capability discovery and evidence-based project-scoped learning. Compatible trusted runtime bindings enforce discovery, mission and completion guards; no automatic host interception.",
         "developerName": "Josef Jensen",
         "category": "Productivity",
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Execute authorized commands under the mandatory execution contract. Perform the next productive action, verify postconditions, recover failures, and continue until verified completion or an evidenced limit. Never substitute a report for execution."
+        "defaultPrompt": "Execute authorized work under execution-orchestration, including mandatory adaptive-learning for every substantive mission and delegated specialist. Recall scoped verified lessons before routing; act, verify, observe corrections and retain evidence at meaningful checkpoints and completion. Use the learning bridge with compatible trusted bindings; otherwise apply native scoped retrieval and retention, reporting gaps without stopping independent work. Discover live skills and tools and verify actual outcomes. Never substitute a report for execution, allow learned advice to override authority, or claim unverified persistence. Apply mandatory external capability-gap recovery when a genuine unmet capability remains or discovery is explicitly requested. With compatible trusted bindings, supply mission.discovery to runMission through the learning bridge, using a stable authorized mission identity, private durable discovery store, independent attestation, and verified native route execution. Otherwise use live native discovery and equivalent gates; never claim persistence or executable enforcement without evidence."
       }
     }
   }

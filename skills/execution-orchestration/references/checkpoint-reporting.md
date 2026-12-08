@@ -25,3 +25,6 @@ Risk: print validation pending | Next: assemble spread 1
 ```
 
 `/status`: report current evidence compactly without new audit; `/checkpoint`: current status + qualification, correct recoverable defects and continue; `/qualify`: full evidence-based qualification for requested scope; do not silently make it an approval or repeat costly tests absent need. Natural language equivalent works. At automatic triggers combine status and qualification in a single report, no separate repeated audit. Keep a concise event ledger for comparisons; label manual reports as such, and don't count them as progress. Report blockers/flaws/assumptions, including unavailable persistence/runtime. If only instructions are accessible, apply natively without claiming the optional module ran.
+
+## Continuation override for execution missions
+Apply [execution-first.md](execution-first.md). A checkpoint must not interrupt a productive action sequence or cause repeated qualification of unchanged facts. Only a validated termination condition ends an execution mission. A host-forced response is explicitly incomplete if criteria remain; preserve next action and evidence.
