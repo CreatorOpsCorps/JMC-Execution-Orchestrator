@@ -1,5 +1,6 @@
 import {canonical} from './context.mjs';
 import {validatePlan} from './execution.mjs';
+import {runDiscoveryMission} from './discovery-mission.mjs';
 
 const nonempty=x=>typeof x==='string'&&x.trim().length>0;
 const clone=x=>structuredClone(x);
@@ -10,7 +11,7 @@ const errorInfo=(e,project)=>{try{const p=project(e);return {message:String(p?.m
 const safeError=e=>({code:e?.code??e?.name??'ERROR',message:String(e?.message??e).replace(/(?:Bearer\s+|(?:password|token|secret|api[_ -]?key)\s*[:=]\s*)[^\s,;]+/gi,'[REDACTED]').slice(0,2000)});
 
 /** Trusted host bindings only. This is not a security sandbox or an automatic host hook. */
-export async function runMission({requirements,scope,sourceVersion,adapter,verify,recover,authorize=()=>false,reconcile,validateGate=()=>false,resumeGate,projectError=safeError,onCheckpoint,checkpoint,maxActions=100,maxRecovery=4,signal}){
+async function runMissionCore({requirements,scope,sourceVersion,adapter,verify,recover,authorize=()=>false,reconcile,validateGate=()=>false,resumeGate,projectError=safeError,onCheckpoint,checkpoint,maxActions=100,maxRecovery=4,signal}){
  if(!nonempty(scope)||!nonempty(sourceVersion)||!requirements?.length||typeof adapter?.invoke!=='function'||typeof verify!=='function'||typeof onCheckpoint!=='function'||!Number.isInteger(maxActions)||maxActions<1||!Number.isInteger(maxRecovery)||maxRecovery<0)throw Error('invalid mission options');
  const nodes=requirements.map(r=>({id:r.id,deps:r.deps,kind:r.initial?.kind,tool:r.initial?.tool,args:r.initial?.args}));
  validatePlan(nodes);
@@ -104,4 +105,12 @@ export async function runMission({requirements,scope,sourceVersion,adapter,verif
  const reason=allVerified?'verified':exit??(remaining.every(r=>gateClosure.has(r.id))?'hard_gate':'incomplete_unverified');
  await save();
  return {ok:allVerified,reason,checkpoint:snap(),remaining:remaining.map(r=>({id:r.id,status:states.get(r.id).status,dependencies:r.deps.filter(d=>states.get(d).status!=='verified')}))};
+}
+
+// The existing public mission entry point now invokes discovery recovery for compatible trusted hosts.
+// Legacy/native-only invocations retain execution semantics and report the missing binding.
+export async function runMission(options){
+ if(options?.discovery)return runDiscoveryMission({runCore:runMissionCore,mission:options});
+ const result=await runMissionCore(options);
+ return {...result,discoveryStatus:'native_or_unbound'};
 }

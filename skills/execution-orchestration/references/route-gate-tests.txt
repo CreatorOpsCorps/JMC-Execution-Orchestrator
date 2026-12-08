@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: discovery, application, contract, invocation, postcondition and journal required
+ok 1 - discovery, application, contract, invocation, postcondition and journal required
+  ---
+  duration_ms: 2.510515
+  type: 'test'
+  ...
+# Subtest: same named skills remain distinct
+ok 2 - same named skills remain distinct
+  ---
+  duration_ms: 0.249037
+  type: 'test'
+  ...
+# Subtest: tool not in live list is rejected
+ok 3 - tool not in live list is rejected
+  ---
+  duration_ms: 0.489611
+  type: 'test'
+  ...
+# Subtest: wrong skill missing in current inventory is rejected
+ok 4 - wrong skill missing in current inventory is rejected
+  ---
+  duration_ms: 0.279581
+  type: 'test'
+  ...
+# Subtest: lexically plausible wrong tool is rejected by capability match
+ok 5 - lexically plausible wrong tool is rejected by capability match
+  ---
+  duration_ms: 0.548237
+  type: 'test'
+  ...
+# Subtest: reading skill is not application evidence
+ok 6 - reading skill is not application evidence
+  ---
+  duration_ms: 0.21757
+  type: 'test'
+  ...
+# Subtest: mismatched source URI is rejected
+ok 7 - mismatched source URI is rejected
+  ---
+  duration_ms: 0.247595
+  type: 'test'
+  ...
+# Subtest: wrong contract name or absent contract is rejected
+ok 8 - wrong contract name or absent contract is rejected
+  ---
+  duration_ms: 0.389323
+  type: 'test'
+  ...
+# Subtest: bad args cannot execute
+ok 9 - bad args cannot execute
+  ---
+  duration_ms: 1.163322
+  type: 'test'
+  ...
+# Subtest: write cannot satisfy read contract
+ok 10 - write cannot satisfy read contract
+  ---
+  duration_ms: 0.40781
+  type: 'test'
+  ...
+# Subtest: unauthorized write blocked before invocation
+ok 11 - unauthorized write blocked before invocation
+  ---
+  duration_ms: 0.411295
+  type: 'test'
+  ...
+# Subtest: tool returned error is not completion
+ok 12 - tool returned error is not completion
+  ---
+  duration_ms: 0.356114
+  type: 'test'
+  ...
+# Subtest: success receipt without acceptance does not pass
+ok 13 - success receipt without acceptance does not pass
+  ---
+  duration_ms: 0.225522
+  type: 'test'
+  ...
+# Subtest: failed write cannot be replayed
+ok 14 - failed write cannot be replayed
+  ---
+  duration_ms: 0.3331
+  type: 'test'
+  ...
+# Subtest: missing inventory is not cached availability
+ok 15 - missing inventory is not cached availability
+  ---
+  duration_ms: 0.132204
+  type: 'test'
+  ...
+# Subtest: duplicate tool name fails closed
+ok 16 - duplicate tool name fails closed
+  ---
+  duration_ms: 0.116371
+  type: 'test'
+  ...
+# Subtest: journal failure prevents invocation
+ok 17 - journal failure prevents invocation
+  ---
+  duration_ms: 0.185352
+  type: 'test'
+  ...
+# Subtest: re-open session discovers changed tool inventory
+ok 18 - re-open session discovers changed tool inventory
+  ---
+  duration_ms: 0.131824
+  type: 'test'
+  ...
+# Subtest: concurrent same requirement cannot invoke twice
+ok 19 - concurrent same requirement cannot invoke twice
+  ---
+  duration_ms: 0.20421
+  type: 'test'
+  ...
+# Subtest: failed action cannot silently weaken its required capability
+ok 20 - failed action cannot silently weaken its required capability
+  ---
+  duration_ms: 0.25135
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.914218
